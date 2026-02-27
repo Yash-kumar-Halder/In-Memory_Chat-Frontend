@@ -1,18 +1,24 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "../components/home.tsx";
-import "./App.css";
+import { useState } from "react";
+import CreateUser from "./components/CreateUser";
+import RoomAccess from "./components/RoomAccess";
+import ChatRoom from "./components/ChatRoom";
+import type { User, Room } from "./types/chat";
 
-function App() {
+export default function App() {
+    const [user, setUser] = useState<User | null>(null);
+    const [room, setRoom] = useState<Room | null>(null);
+
     return (
-        <BrowserRouter>
-        <nav>Navigation</nav>
-            <Routes>
-                <Route index element={<Home />} />
-                <Route></Route>
-                <Route></Route>
-            </Routes>
-        </BrowserRouter>
+        <div style={{ padding: 20 }}>
+            <h2>In-Memory Chat App</h2>
+
+            {!user && <CreateUser onUserCreated={setUser} />}
+
+            {user && !room && (
+                <RoomAccess userId={user.id} onRoomJoined={setRoom} />
+            )}
+
+            {user && room && <ChatRoom roomId={room.id} userId={user.id} />}
+        </div>
     );
 }
-
-export default App;
