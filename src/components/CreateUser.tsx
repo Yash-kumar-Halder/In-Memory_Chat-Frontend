@@ -17,13 +17,21 @@ export default function CreateUser({ onUserCreated }: Props) {
 
     return (
         <div>
-            <h3>Create User</h3>
-            <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Enter name"
-            />
-            <button onClick={handleCreate}>Create</button>
+            <h3 className="py-2 text-lg">Create User</h3>
+            <div className="flex items-center gap-3">
+                <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter name"
+                    className="border border-neutral-700 rounded-md px-2 py-0.5 text-lg outline-0"
+                />
+                <button
+                    onClick={handleCreate}
+                    className="bg-white text-black px-4 py-1 rounded-sm"
+                >
+                    Create
+                </button>
+            </div>
         </div>
     );
 }

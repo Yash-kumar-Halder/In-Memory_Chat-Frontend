@@ -10,7 +10,7 @@ export default function App() {
 
     return (
         <div style={{ padding: 20 }}>
-            <h2>In-Memory Chat App</h2>
+            <h2 className="text-center text-4xl" >In-Memory Chat App</h2>
 
             {!user && <CreateUser onUserCreated={setUser} />}
 
